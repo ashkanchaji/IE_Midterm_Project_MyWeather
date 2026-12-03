@@ -1,0 +1,265 @@
+/* Load Persian type independently so the form works while the font downloads. */
+@font-face {
+  font-family: Vazirmatn;
+  src: local("Vazirmatn"), url("https://fonts.gstatic.com/s/vazirmatn/v16/Dxxo8j6PP2D_kU2muijlGMWWMmk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* The bulletin uses paper, ink and a single warm accent. */
+:root {
+  --paper: #f3efe5;
+  --sheet: #faf7ef;
+  --ink: #233e41;
+  --petrol: #24494e;
+  --muted: #56665f;
+  --rule: #a4afa2;
+  --accent: #ad4930;
+  --sky: #d7e4df;
+  --far: #9bb9ae;
+  --mid: #5f8c83;
+  --near: #2b5556;
+  --cap: #f3f0d9;
+  --water: #a7c3b4;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+/* Include padding in every element's measured width. */
+*, *::before, *::after { box-sizing: border-box; }
+/* Keep the sheet centered with a comfortable outer margin. */
+body { width: min(1100px, 92%); margin: clamp(16px, 4vw, 48px) auto 24px; }
+/* Reset the margins that would break the printed alignment. */
+h1, h2, h3, p, dl, dd { margin: 0; }
+/* Hide empty sections even when their layout uses grid or flex. */
+[hidden] { display: none !important; }
+/* Keep symbol definitions available without allocating page space. */
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* Make measurement labels available to assistive technology. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Use thin, round-ended instrument strokes throughout. */
+button svg, .metrics svg, .precip svg, .weather-icon, .welcome-mark {
+  fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
+/* Use the site's typography for native form controls. */
+input, button { font: inherit; color: inherit; }
+/* Provide clear pointer feedback without rounding the controls into pills. */
+button { cursor: pointer; border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); }
+/* Indicate the current keyboard target on all backgrounds. */
+:focus-visible { outline: 3px solid #aa472c; outline-offset: 3px; }
+/* Give the newspaper its thick opening rule and finer closing line. */
+.masthead { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 22px; border-block: 5px solid var(--petrol); border-bottom: 1px solid var(--petrol); }
+/* Align the instrument seal beside the title. */
+.brand { display: flex; align-items: center; gap: 16px; }
+/* Draw the compass face with fine ink lines. */
+.compass { width: 52px; fill: none; stroke: var(--petrol); stroke-width: 1.2; }
+/* Keep the publication subtitle subordinate to its title. */
+.subtitle, .editorial p { font-size: .82rem; color: var(--muted); }
+/* Give the masthead compact editorial weight. */
+h1 { font-size: clamp(1.875rem, 3.4vw, 2.375rem); line-height: 1.35; font-weight: 800; }
+/* Echo the compass needle with a small printer's dot. */
+h1 span { color: var(--accent); margin-inline-start: 2px; }
+/* Separate the left-hand masthead note with a vertical rule. */
+.editorial { border-inline-start: 1px solid var(--rule); padding-inline-start: 18px; }
+/* Keep the search form directly on the paper. */
+form { margin-block: 24px 10px; }
+/* Give the form a visible, associated label. */
+label { display: block; font-size: .95rem; font-weight: 700; margin-bottom: 7px; }
+/* Reserve the flexible track for the city name. */
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 9px; align-items: center; }
+/* Align the query with the button while allowing bidirectional entry. */
+input { width: 100%; min-width: 0; height: 46px; padding: 0 15px; border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); }
+/* Keep placeholder text readable on paper. */
+input::placeholder { color: #647169; }
+/* Use terracotta only for the main search action. */
+.search { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 24px; background: #b14c31; border-color: #9e432c; color: #fffaf0; font-weight: 700; }
+/* Scale the magnifying glass to the button label. */
+.search svg { width: 18px; height: 18px; }
+/* Darken the action only while it can be used. */
+.search:hover:enabled { background: #993e28; }
+/* Mark pending requests without hiding the label. */
+button:disabled { opacity: .58; cursor: wait; }
+/* Frame the two unit positions as one physical switch. */
+.units { display: flex; padding: 3px; margin-inline: 5px; border: 1px solid var(--rule); border-radius: 3px; }
+/* Give both switch positions equal dimensions. */
+.units button { font: 600 .95rem Arial, sans-serif; min-height: 33px; width: 39px; border: 0; background: transparent; }
+/* Fill the selected unit with dark ink. */
+.units [aria-pressed="true"] { background: var(--petrol); color: var(--sheet); }
+/* Keep recent places close to the query and allow line wrapping. */
+.recent, #recent-buttons { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+/* Print history at a smaller scale. */
+.recent { margin-top: 12px; font-size: .85rem; color: var(--muted); }
+/* Turn each recent city into an underlined index entry. */
+.recent button { color: var(--petrol); background: transparent; border-width: 0 0 1px; border-radius: 0; overflow-wrap: anywhere; }
+/* Give inline results and notices a shared rhythm. */
+#message:not(:empty) { margin-top: 14px; padding: 4px 10px; border-inline-start: 3px solid #78968a; font-size: .9rem; }
+/* Mark errors with a restrained terracotta rule. */
+#message.error { color: #86371f; border-color: var(--accent); }
+/* Stack matching cities for keyboard and pointer selection. */
+#choices:not(:empty) { display: grid; margin-block: 8px; border-top: 1px solid var(--rule); }
+/* Give ambiguous locations separate, full-width rows. */
+#choices button { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; padding: 9px 12px; text-align: start; border-width: 0 0 1px; border-radius: 0; overflow-wrap: anywhere; }
+/* Distinguish provinces from city names. */
+#choices small { color: var(--muted); }
+/* Show which city will be opened. */
+.recent button:hover, #choices button:hover { background: #e5e9db; }
+/* Draw a thin rule from each section title to the margin. */
+.section-title { display: flex; align-items: center; gap: 14px; font-size: 1.05rem; margin-block: 22px 9px; }
+/* Fill the space after the heading with a hairline. */
+.section-title::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
+/* Keep artwork and text on the same inked postcard. */
+.postcard { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 18px; padding: 18px; background: var(--sky); }
+/* Give the opening illustration a printed margin and double bottom rule. */
+.welcome { margin-top: 26px; border: 1px solid var(--rule); border-bottom: 4px double var(--petrol); }
+/* Set the invitation and live reading back from the outer edge. */
+.welcome-copy, .reading { padding-inline: clamp(4px, 2.4vw, 28px); overflow-wrap: anywhere; }
+/* Make the introductory question readable in two short lines. */
+.welcome h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.55; }
+/* Limit the line length of the initial search instruction. */
+.welcome-copy p { margin-top: 9px; max-width: 34ch; font-size: .93rem; color: #405c57; }
+/* Set a small sunrise engraving above the invitation. */
+.welcome-mark { width: 48px; height: 24px; color: #627f70; }
+/* Keep the illustration in proportion within a fine plate border. */
+#landscape { display: block; width: 100%; height: auto; border: 1px solid #80968b; background: var(--sky); color: var(--near); }
+/* Print faint registration marks in the sky. */
+.register { opacity: .55; }
+/* Outline the engraved dome and tower. */
+.station { stroke: #2f5150; stroke-width: 1.2; stroke-linejoin: round; }
+/* Pick out fine lines in the foreground hills. */
+.contours { stroke: var(--water); stroke-width: 1.15; opacity: .6; }
+/* Only expose the sky elements appropriate to the observation. */
+:where(#landscape) :is(.moon,.stars,.clouds,.overcast,.mist,.drizzle,.rain,.snow,.extra-snow,.lightning) { display: none; }
+/* Overcast skies share a soft paper cloud shape. */
+.clouds, .overcast { fill: #f5f2dd; stroke: #7e9690; stroke-width: 1; }
+/* Clouds also give the general station illustration some depth. */
+.welcome .clouds, .partly-cloudy .clouds, :is(.cloudy,.drizzle,.rain,.rain-showers,.snow,.snow-showers,.thunderstorm).weather-card :is(.clouds,.overcast) { display: inline; }
+/* Desaturate overcast and unknown observations. */
+.weather-card:is(.cloudy,.fog,.unknown) { --sky: #cfdbd4; --far: #adbbb1; --mid: #859e93; }
+/* Cool the mountain plate during rainfall. */
+.weather-card:is(.rain,.rain-showers,.drizzle) { --sky: #c1d3d5; --mid: #68878a; --near: #38595e; }
+/* Snow brightens the ridges and foothills. */
+.weather-card:is(.snow,.snow-showers) { --sky: #d8e2e1; --mid: #8ca6a5; --near: #597674; --cap: #fffdf4; }
+/* Give thunderstorms heavier clouds over a dark slate sky. */
+.weather-card.thunderstorm { --sky: #526971; --far: #8da2a0; --mid: #607e7d; color: var(--sheet); }
+/* Use the city's observed night palette across every weather group. */
+.weather-card.is-night { --sky: #1e303e; --far: #536a73; --mid: #39565e; --near: #263f46; --cap: #9fb6b5; --water: #749696; color: #f4efdf; }
+/* Give night clouds the same cool tones as the mountains. */
+.is-night :is(.clouds,.overcast), .thunderstorm .overcast { fill: #8eaaa9; stroke: #5a7478; }
+/* Replace daylight with a crescent above the night ridges. */
+.is-night .sun, .weather-card:not(.clear,.partly-cloudy) .celestial { display: none; }
+/* Show stars under relatively clear night skies. */
+.is-night .moon, .is-night:is(.clear,.partly-cloudy) .stars { display: inline; }
+/* Keep the celestial ring visible against the night sky. */
+.is-night .celestial, .is-night .register { color: #a5bcbc; }
+/* Lay fog in horizontal bands across the mountains. */
+.fog .mist { display: inline; stroke: #e8eee1; stroke-width: 3; opacity: .7; }
+/* Print sparse strokes in drizzle and longer strokes during rain. */
+.weather-card.drizzle #landscape .drizzle, :is(.rain,.rain-showers,.thunderstorm).weather-card #landscape .rain { display: inline; stroke: #52818b; stroke-width: 1.7; }
+/* Make showers more prominent and night rain visible. */
+.weather-card.rain-showers #landscape .rain { stroke-width: 2.7; }
+/* Raise precipitation contrast against the night sky. */
+.weather-card.is-night #landscape :is(.rain,.drizzle) { stroke: #a1c3c6; }
+/* Scatter distinct snow dots over the landscape. */
+.weather-card:is(.snow,.snow-showers) #landscape .snow { display: inline; }
+/* Add extra snowfall during snow showers. */
+.snow-showers .extra-snow { display: inline; }
+/* Flash-free lightning marks thunderstorms. */
+.thunderstorm .lightning { display: inline; }
+/* Frame the current conditions and integrated instrument strip. */
+.weather-card { border: 1px solid var(--rule); }
+/* Use strong type for the selected place. */
+.reading h3 { font-size: clamp(1.55rem, 2.6vw, 2rem); line-height: 1.4; text-align: start; }
+/* Use a quieter size for the place detail and data provenance. */
+#location, #source { font-size: .85rem; }
+/* Isolate the signed temperature and align it at the reading edge. */
+.temperature { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; margin-top: 5px; }
+/* Make the current reading the main number on the page. */
+.temperature strong { font-size: clamp(4.5rem, 7vw, 6rem); font-weight: 700; line-height: 1.06; letter-spacing: -.045em; }
+/* Set units smaller than the temperature digits. */
+.temperature span { font: 500 1.65rem Arial, sans-serif; }
+/* Align the small symbol with the written weather description. */
+.condition { display: flex; gap: 8px; align-items: center; font-size: 1.15rem; font-weight: 600; }
+/* Keep the current-condition glyph legible on dark skies. */
+.condition svg { width: 32px; height: 32px; }
+/* Emphasize stale data without using color alone. */
+#source.stale { border-inline-start: 3px solid #d47953; padding-inline-start: 7px; font-weight: 600; }
+/* Divide the station strip into three equal readings. */
+.metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 13px 0; background: var(--petrol); color: #faf6e9; }
+/* Pair each symbol with two stacked measurement lines. */
+.metrics div { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 13px; }
+/* Separate the three instrument faces with narrow rules. */
+.metrics div + div { border-inline-start: 1px solid #78918b; }
+/* Center the instrument symbol across both lines. */
+.metrics svg { width: 26px; height: 26px; grid-row: span 2; color: #c0d3c6; }
+/* Let each term share its instrument grid with the corresponding value. */
+.metrics dt { display: contents; }
+/* Set a quiet caption above each instrument value. */
+.metrics dt span { font-size: .8rem; color: #e0e8de; }
+/* Align the mixed-script values without reversing the units. */
+.metrics dd { font-weight: 600; text-align: right; }
+/* Lay out seven calendar leaves on wide screens. */
+#forecast { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; }
+/* Align high and low temperatures within each forecast leaf. */
+.day { display: grid; grid-template-columns: 1fr 1fr; align-items: baseline; text-align: center; background: var(--sheet); border: 1px solid var(--rule); }
+/* Draw a ruled heading across each leaf. */
+.day h3 { grid-column: 1 / -1; padding: 5px 2px; font-size: .94rem; font-weight: 600; border-bottom: 1px solid var(--rule); }
+/* Tint the body of today's card. */
+.day:first-child { background: #e4ecdf; }
+/* Reverse today's heading in ink. */
+.day:first-child h3 { background: var(--petrol); color: var(--sheet); }
+/* Center each daily symbol on its own row. */
+.day > svg { grid-column: 1 / -1; justify-self: center; width: 40px; height: 36px; margin: 12px 0 4px; }
+/* Use larger type for daily highs. */
+.high { font-size: 1.18rem; font-weight: 700; }
+/* Use a smaller, muted treatment for daily lows. */
+.low { color: var(--muted); font-size: .9rem; }
+/* Give precipitation a separate ruled baseline. */
+.precip { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 5px; border-top: 1px solid #c8cfc1; margin: 7px 8px 0; padding: 4px 0; font-size: .84rem; }
+/* Print the rain-probability droplet in cool ink. */
+.precip svg { width: 14px; height: 14px; color: #4a7480; }
+/* Close the page with a small ruled source credit. */
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-top: 26px; padding-top: 11px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .8rem; }
+/* Keep attribution visually quiet while indicating its link. */
+footer a { color: var(--petrol); text-underline-offset: 3px; }
+
+/* Give tablet forecasts enough room for both measurements. */
+@media (min-width: 600px) and (max-width: 840px) {
+  /* Use four cards in the first tablet row. */
+  #forecast { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+/* Switch to compact forecast strips strictly below 600 pixels. */
+@media (width < 600px) {
+  /* Keep the masthead compact on a phone. */
+  .masthead { padding-block: 14px; }
+  /* Omit the secondary editorial note on narrow sheets. */
+  .editorial { display: none; }
+  /* Put the unit switch beside the search action on the second line. */
+  .controls { grid-template-columns: 1fr auto; }
+  /* Give city names the full first line. */
+  input { grid-column: 1 / -1; }
+  /* Align the switch with the end of the search row. */
+  .units { margin: 0; }
+  /* Keep the landscape visible as a wide engraving below the text. */
+  .postcard { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 14px; }
+  /* Set the mobile invitation without a forced line break. */
+  .welcome h2 br { display: none; }
+  /* Shorten the introduction on small screens. */
+  .welcome-mark { display: none; }
+  /* Limit the illustration on wider phones while preserving its shape. */
+  #landscape { max-width: 415px; justify-self: center; }
+  /* Center each instrument vertically on a compact face. */
+  .metrics div { grid-template-columns: 1fr; justify-items: center; gap: 2px; }
+  /* Retain distinct station symbols in the narrow strip. */
+  .metrics svg { grid-row: auto; width: 20px; height: 20px; }
+  /* Stack individual forecast leaves. */
+  #forecast { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  /* Allocate a column for each value on the horizontal leaf. */
+  .day { grid-template-columns: 1.36fr .8fr 1fr .95fr 1fr; align-items: center; min-height: 46px; }
+  /* Carry the weekday tab down the full strip. */
+  .day h3 { grid-column: auto; display: grid; align-items: center; align-self: stretch; font-size: .85rem; border: 0; border-inline-end: 1px solid var(--rule); }
+  /* Scale daily symbols into a single mobile column. */
+  .day > svg { grid-column: auto; width: 28px; height: 26px; margin: 0; }
+  /* Use a vertical separator for mobile precipitation. */
+  .precip { grid-column: auto; border: 0; border-inline-start: 1px solid var(--rule); margin: 0; gap: 2px; }
+  /* Keep signed highs with their units on the narrowest leaf. */
+  .high { font-size: 1rem; }
+}
